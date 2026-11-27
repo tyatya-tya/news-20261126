@@ -8,10 +8,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    shutil.copyfile(
-        os.path.join(HERE, "news-image-20261126-entry.jpg"),
-        "/output/entry.png",
-    )
+    src = os.path.join(HERE, "news-image-20261126-entry.jpg")
+    dst = "/output/entry.png"
+    shutil.copyfile(src, dst)
+    if os.path.getsize(dst) != os.path.getsize(src):
+        raise RuntimeError("copied image size does not match the source image")
 
 if __name__ == "__main__":
     main()
