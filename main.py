@@ -13,6 +13,9 @@ def main() -> None:
     shutil.copyfile(src, dst)
     if os.path.getsize(dst) != os.path.getsize(src):
         raise RuntimeError("copied image size does not match the source image")
+    with open(dst, "rb") as f:
+        if f.read(2) != b"\xff\xd8":
+            raise RuntimeError("copied image does not start with the JPEG magic bytes")
 
 if __name__ == "__main__":
     main()
